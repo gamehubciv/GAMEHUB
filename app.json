@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Lucky Jet Predictor Pro",
+    "slug": "lucky-jet",
+    "android": { "versionCode": 2, "package": "ci.gamehub.luckyjet" },
+    "userInterfaceStyle": "dark"
+  }
+}
