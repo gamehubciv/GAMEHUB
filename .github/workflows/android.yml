@@ -1,0 +1,42 @@
+name: APK Android
+on:
+  push:
+    branches: [arena/092069c5-gamehub, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: npm ci --include=dev
+      - run: npm run check
+      - run: npx expo prebuild --platform android --no-install
+      - name: Compiler la version de test autonome
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease --no-daemon --max-workers=2 -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+          cp app/build/outputs/apk/release/app-release.apk ../LuckyJet-${GITHUB_RUN_NUMBER}.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuckyJet-Android-${{ github.run_number }}
+          path: LuckyJet-*.apk
+          if-no-files-found: error
+          retention-days: 14
