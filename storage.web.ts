@@ -4,3 +4,4 @@ export function load() {
 export function save(rows: unknown[]) {
   localStorage.setItem("jet", JSON.stringify(rows));
 }
+export const append = save;

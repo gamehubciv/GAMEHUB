@@ -15,3 +15,9 @@ export function save(rows: any[]) {
       db.runSync("INSERT INTO rounds(payload) VALUES(?)", JSON.stringify(r));
   });
 }
+export function append(rows: unknown[]) {
+  db.runSync(
+    "INSERT INTO rounds(payload) VALUES(?)",
+    JSON.stringify(rows.at(-1)),
+  );
+}
